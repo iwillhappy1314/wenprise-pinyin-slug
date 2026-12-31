@@ -1,139 +1,153 @@
-﻿# Wenprise Pinyin Slug #
+﻿=== Wenprise Pinyin Slug ===
 Contributors: iwillhappy1314
 Donate link: https://www.wpzhiku.com/
-Tags: slug, Pinyin Attachment Name,Pinyin Slugs,Pinyin SEO,Pinyin Permalinks
-Requires at least: 3.4
-Requires PHP: 7.1.0
-Tested up to: 6.6
-Stable tag: 3.1.1
-Domain Path: languages
+Tags: slug, pinyin, permalinks, seo, filename
+Requires at least: 5.1
+Tested up to: 7.2
+Requires PHP: 7.4
+Stable tag: 3.2.0
 License: GPLv2 or later
-License URI: http://www.gnu.org/licenses/gpl-2.0.html
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-自动转换 WordPress 中的中文文章别名、分类项目别名、图片文件名称为汉语拼音或英文翻译。
+Automatically converts Chinese post slugs, taxonomy term slugs, and uploaded media filenames into Mandarin Pinyin or English translations.
 
-## Description ##
+== Description ==
 
-自动转换 WordPress 中的中文文章别名、分类项目别名、图片文件名称为汉语拼音或英文翻译。
+Wenprise Pinyin Slug automatically converts Chinese characters in WordPress post slugs, taxonomy term slugs (categories, tags, and custom taxonomies), and uploaded attachment filenames into clean Mandarin Pinyin or English translations.
 
-### 插件的主要功能 ###
+= Key Features =
 
-* 转换文章别名为拼音或英文翻译，支持快速编辑时转换
-* 转换分类目录、标签或自定义分类法别名为拼音或英文翻译，支持快速编辑时转换
-* 当别名为英文，或手动设置了中文别名时，保持原样
-* 可选的转换中文图片名为拼音或英文翻译
-* 支持自定义转换方式为全拼或第一个字母
-* 支持设置拼音之间的间隔字符
-* 支持截取转换后的拼音或英文翻译为设置的长度
-* 支持古腾堡编辑器
-* 如果出现中英文混合的情况、保留英文、只转换中文部分
+* Automatically converts Chinese post slugs to Pinyin or English when publishing, scheduling, quick-editing, or using bulk actions.
+* Automatically converts Chinese category, tag, and custom taxonomy term slugs to Pinyin or English.
+* Keeps existing untouched Chinese URLs on already-published posts and pages intact when only editing content, while automatically converting Chinese slugs when explicitly edited or cleared.
+* Optionally converts Chinese media/attachment filenames on upload.
+* Supports full Pinyin, Pinyin initials, Baidu Translate API, and DeepSeek AI English slug generation.
+* Supports custom separators (`-`, `_`, `.`, or none) and configurable maximum slug length.
+* Compatible with the WordPress Block Editor (Gutenberg), REST API, Classic Editor, and WordPress 7.2.
+* Preserves English words in mixed Chinese-English titles while converting only the Chinese characters.
 
-### 为什么需要这个插件？###
+= Why Use This Plugin? =
 
-当 URL 中出现中文时，中文部分会被自动转码，不知道的人看起来就是一团乱码，缺乏可读性。虽然有些浏览器可以在地址栏中显示中文，复制分享给别人的时候，URL 中文部分显示的也是被转码后的代码。
+When Chinese characters appear in URLs, they are percent-encoded into long, unreadable strings when copied or shared. In addition, Chinese filenames can become corrupted across different operating systems, servers, or migration tools. Converting them to Pinyin or English keeps URLs and media filenames clean, portable, and SEO-friendly.
 
-不同的操作系统环境，FTP 传输工具使用的文件名编码不同，迁移服务器时，如果文件名编码发生了变换，中文文件名很可能会变成乱码，导致文件不能访问。
+= External Services =
 
-### 什么情况下使用这个插件？ ###
+By default, this plugin converts Chinese characters to Pinyin locally using the bundled dictionary and makes no external requests.
 
-如果你的站点是给客户用的，建议使用这个插件，因为他们很可能不会意识到在 URL 和文件名中使用中文的问题。此插件可以自动帮他们处理。
+If you explicitly enable one of the optional translation or AI modes and provide your own API credentials in the plugin settings, the plugin sends the Chinese title/filename text to the selected third-party service to generate an English slug:
 
-如果站点是你自己用的，并且你是一个细心的人，发布内容时，会手动编辑别名和文件名，这个插件对你来说就是多余的。不需要安装。
+* **Baidu Translate API** (`https://fanyi-api.baidu.com/api/trans/vip/translate`) — used only when "Baidu Translate" mode is selected. See Baidu Translate's [terms of service](https://fanyi-api.baidu.com/doc/21) and [privacy policy](https://privacy.baidu.com/).
+* **DeepSeek API** (`https://api.deepseek.com/chat/completions`) — used only when "DeepSeek AI" mode is selected. See DeepSeek's [terms of use](https://cdn.deepseek.com/policies/en-US/deepseek-terms-of-use.html) and [privacy policy](https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html).
+
+== Installation ==
+
+1. Upload the `wenprise-pinyin-slug` folder to `/wp-content/plugins/`, or search for "Wenprise Pinyin Slug" under Plugins > Add New in WordPress.
+2. Activate the plugin through the Plugins screen in WordPress.
+3. Go to Settings > Wenprise Pinyin Slug to configure the conversion mode, separator, length limit, and filename conversion options.
+
+== Frequently Asked Questions ==
+
+= Does this plugin support Traditional Chinese? =
+
+Yes, Traditional Chinese characters are supported.
+
+= Does this plugin send data to external servers by default? =
+
+No. Full Pinyin and Pinyin initials modes run completely locally on your server. External API requests are only made if you choose Baidu Translate or DeepSeek AI and configure your API key.
+
+== Screenshots ==
+
+1. Automatic post slug conversion
+2. Automatic taxonomy term slug conversion
+3. Automatic uploaded filename conversion
+
+== Changelog ==
+
+= 3.2.0 =
+* Tested and updated for full compatibility with WordPress 7.2 and PHP 8.5 (minimum WordPress version raised to 5.1).
+* Replaced legacy WeDevs Settings API with native WordPress Settings API.
+* Fixed duplicate post slug generation when publishing multiple posts with identical Chinese titles by converting before core uniqueness checks (`pre_wp_unique_post_slug`).
+* Protected untouched Chinese URLs on already-published posts, pages, and custom post statuses during content-only edits while converting Chinese slugs when explicitly edited or cleared.
+* Fixed infinite recursion when Baidu Translate fails or has no credentials configured.
+* Fixed scheduled (`future`) and private posts not having their slugs converted, and fixed posts titled "自动草稿" writing unencoded UTF-8 into `post_name`.
+* Completed DeepSeek AI slug generation with clean response parsing and safe fallback to Pinyin on error.
+* Extended bulk slug conversion to all public post types (only converting posts whose `post_name` still contains Chinese characters), with accurate update counting, capability checks, and timeout-safe API throttling.
+* Added full internationalization (i18n) with English source strings, POT template, and bundled Simplified Chinese (`zh_CN`) and Traditional Chinese (`zh_TW`) translations.
 
 
-## Installation ##
+= 3.1.1 =
+* Fixed issue where English taxonomy term names skipped `sanitize_title()`.
 
-1. 上传插件到`/wp-content/plugins/` 目录，或在 WordPress 安装插件界面搜索 "Wenprise Pinyin Slug"，点击安装。
-2. 在插件管理菜单激活插件
+= 3.1.0 =
+* Fixed repeated Pinyin conversion when saving posts in the Block Editor.
+* Raised minimum PHP requirement to 7.4.
 
-## Frequently Asked Questions ##
+= 3.0.0 =
+* Raised minimum PHP requirement to 7.1.0.
+* Removed unused dependencies.
 
-### 插件支持繁体中文吗？ ###
+= 1.5.4 =
+* Updated Tested up to version.
 
-经测试，插件是支持繁体中文的。
+= 1.5.3 =
+* Added support for `wp_insert_post()`.
 
+= 1.5.2 =
+* Added `wenprise_converted_slug` filter to allow third-party customization of converted slugs.
 
-## Screenshots ##
+= 1.5.1 =
+* Fixed separator option not taking effect in translation mode.
 
-1. 文章别名自动转换
-2. 分类别名自动转换
-3. 文件名自动转换
+= 1.5.0 =
+* Combined translation and Pinyin conversion mode settings in admin.
 
-## Changelog ##
-### 3.1.1 ###
-* 解决分类名称为英文时，不调用 sanitize_title 的问题
+= 1.4.13 =
+* Converted English characters to lowercase in mixed Chinese-English titles.
 
-### 3.1.0 ###
-* Bugfix, 解决新版古滕堡编辑器保存文章时多次进行拼音转换的问题
-* PHP 版本要求提高到 7.4
+= 1.4.10 =
+* Used strict comparison for settings checks.
 
-### 3.0.0 ###
-* PHP 版本要求提高到 7.1.0
-* 移除没有使用的依赖库
+= 1.4.8 =
+* Fixed trailing dot in `sanitize_file_name()` when filenames have no extension.
 
-### 1.5.4 ###
-* update test up
+= 1.4.5 =
+* Restricted settings page access to administrators.
 
-### 1.5.3 ###
-* 增加对 wp_insert_post 函数的支持
+= 1.4.4 =
+* Added option to disable automatic filename conversion.
 
-### 1.5.2 ###
-* 增加 wenprise_converted_slug Filter，允许第三方代码修改转换后的别名
+= 1.4.3 =
+* Set default slug length limit to 60 characters.
 
-### 1.5.1 ###
-* 修复翻译模式下，分隔符无效的问题
+= 1.4.1 =
+* Fixed slug conversion when publishing directly without saving a draft in the Block Editor.
 
-### 1.5.0 ###
-* 修改后台设置，合并翻译设置和拼音转换模式设置
+= 1.4.0 =
+* Added Baidu Translate API support with fallback to Pinyin.
 
-### 1.4.13 ###
-* Bugfix
-* 中英混合时，转换英文为小写
+= 1.3.1 =
+* Added Settings link on the Plugins list page.
 
-### 1.4.10 ###
-* 使用严格模式进行设置测试
+= 1.3.0 =
+* Added Gutenberg Block Editor support.
 
-### 1.4.8 ###
-* 修复没有后缀时，导致 sanitize_file_name 函数多一个 . 的问题
+= 1.2.2 =
+* Allowed empty length limit to disable truncation.
 
-### 1.4.5 ###
-* 更改访问设置的权限为管理员
+= 1.2.1 =
+* Bugfix release.
 
-### 1.4.4 ###
-* 添加禁用文件名自动转换的选项
+= 1.2 =
+* Added configurable maximum slug length limit.
 
-### 1.4.3 ###
-* 设置拼音默认长度为 60 个字符
+= 1.1.3 =
+* Added PHP version check.
 
-### 1.4.1 ###
-* 修复古腾堡编辑器在无草稿直接发布时不能转换别名的 Bug
+= 1.1.2 =
+* Fixed term slug conversion when updating categories.
 
-### 1.4.0 ###
-* 添加百度翻译 API，如果选择不使用或者翻译失败，则使用拼音转换的方式生成别名，则使用拼音转换的方式生成别名
-
-### 1.3.1 ###
-* 插件列表添加设置链接
-
-### 1.3.0 ###
-* 支持古腾堡编辑器
-
-### 1.2.2 ###
-* 长度限制默认设置为空，为空时，不截取转换后的别名
-
-### 1.2.1 ###
-* Bugfix
-
-### 1.2 ###
-* 增加转换别名字符长度限制
-
-### 1.1.3 ###
-* 添加 PHP 版本检查
-
-### 1.1.2 ###
-* 解决更新分类时，别名不能转拼音的 Bug
-
-### 1.1 ###
-* 增加设置项，可以设置是否启用分隔符、分隔符样式以及转换方式，全拼或者第一个字母
+= 1.1 =
+* Added settings for separator and full Pinyin vs. initials mode.
 
 = 1.0 =
-* 第一个版本，支持文章别名、分类项目别名、和图片文件名的自动转换。
+* Initial release supporting post slugs, taxonomy term slugs, and uploaded filenames.

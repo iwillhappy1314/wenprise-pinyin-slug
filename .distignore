@@ -1,15 +1,17 @@
-/.git
-/.github
+.git
+.github
 /.wordpress-org
 /tests
 /bin
 
 .distignore
+.svnignore
+.gitignore
+.travis.yml
 .phpcs.xml
+.phpcs.xml.dist
 phpunit.xml.dist
 .phpunit.result.cache
-.gitignore
-composer.json
 composer.lock
 package.json
 package-lock.json

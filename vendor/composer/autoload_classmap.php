@@ -7,5 +7,13 @@ $baseDir = dirname($vendorDir);
 
 return array(
     'Composer\\InstalledVersions' => $vendorDir . '/composer/InstalledVersions.php',
-    'WeDevs_Settings_API' => $vendorDir . '/tareq1988/wordpress-settings-api-class/src/class.settings-api.php',
+    'Overtrue\\Pinyin\\DictLoaderInterface' => $vendorDir . '/overtrue/pinyin/src/DictLoaderInterface.php',
+    'Overtrue\\Pinyin\\FileDictLoader' => $vendorDir . '/overtrue/pinyin/src/FileDictLoader.php',
+    'Overtrue\\Pinyin\\GeneratorFileDictLoader' => $vendorDir . '/overtrue/pinyin/src/GeneratorFileDictLoader.php',
+    'Overtrue\\Pinyin\\MemoryFileDictLoader' => $vendorDir . '/overtrue/pinyin/src/MemoryFileDictLoader.php',
+    'Overtrue\\Pinyin\\Pinyin' => $vendorDir . '/overtrue/pinyin/src/Pinyin.php',
+    'WenprisePinyinSlug\\BulkConvert' => $baseDir . '/src/BulkConvert.php',
+    'WenprisePinyinSlug\\Helpers' => $baseDir . '/src/Helpers.php',
+    'WenprisePinyinSlug\\Integrate' => $baseDir . '/src/Integrate.php',
+    'WenprisePinyinSlug\\Settings' => $baseDir . '/src/Settings.php',
 );

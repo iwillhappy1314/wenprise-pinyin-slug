@@ -1,0 +1,164 @@
+# Copyright (C) 2026 WordPress 智库
+# This file is distributed under the GPLv2 or later.
+msgid ""
+msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"POT-Creation-Date: 2026-12-31T04:14:21+00:00\n"
+"Project-Id-Version: Wenprise Pinyin Slug 3.2.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wenprise-pinyin-slug\n"
+"X-Domain: wenprise-pinyin-slug\n"
+"X-Generator: WP-CLI 3.0.1\n"
+
+#. Plugin Name of the plugin
+#: wenprise-pinyin-slug.php:3
+msgid "Wenprise Pinyin Slug"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: wenprise-pinyin-slug.php:4
+msgid "https://www.wpzhiku.com/wenprise-pinyin-slug/"
+msgstr ""
+
+#. Description of the plugin
+#: wenprise-pinyin-slug.php:5
+msgid "Automatically converts Chinese post slugs, taxonomy term slugs, and uploaded media filenames into Mandarin Pinyin or English translations."
+msgstr ""
+
+#. Author of the plugin
+#: wenprise-pinyin-slug.php:7
+msgid "WordPress 智库"
+msgstr ""
+
+#. Author URI of the plugin
+#: wenprise-pinyin-slug.php:8
+msgid "https://www.wpzhiku.com/"
+msgstr ""
+
+#: src/BulkConvert.php:41
+msgid "Convert slugs to English"
+msgstr ""
+
+#: src/BulkConvert.php:42
+msgid "Convert slugs to Pinyin"
+msgstr ""
+
+#. translators: 1: Number of posts converted, 2: Number of posts remaining.
+#: src/BulkConvert.php:162
+#, php-format
+msgid "Converted slugs for %1$d posts. Stopped early to avoid a timeout with %2$d posts remaining; please run bulk conversion again."
+msgstr ""
+
+#. translators: %d: Number of posts converted.
+#: src/BulkConvert.php:170
+#, php-format
+msgid "Converted slug for %d post. Thank you for using Wenprise Pinyin Slug!"
+msgid_plural "Converted slugs for %d posts. Thank you for using Wenprise Pinyin Slug!"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Helpers.php:326
+msgid "Please configure your DeepSeek API key first."
+msgstr ""
+
+#. translators: %d: HTTP status code.
+#: src/Helpers.php:376
+#, php-format
+msgid "DeepSeek API request failed with status code: %d"
+msgstr ""
+
+#: src/Helpers.php:385
+msgid "DeepSeek API returned an invalid JSON response."
+msgstr ""
+
+#: src/Settings.php:56
+msgid "Pinyin Slug & Filename Conversion Settings"
+msgstr ""
+
+#: src/Settings.php:80
+#: src/Settings.php:81
+msgid "Pinyin Slug"
+msgstr ""
+
+#: src/Settings.php:97
+msgid "Conversion Mode"
+msgstr ""
+
+#: src/Settings.php:98
+msgid "Choose full Pinyin, Pinyin initials, Baidu Translate, or DeepSeek AI. In initials mode, English words are also shortened to their first letter."
+msgstr ""
+
+#: src/Settings.php:102
+msgid "Full Pinyin"
+msgstr ""
+
+#: src/Settings.php:103
+msgid "Pinyin Initials"
+msgstr ""
+
+#: src/Settings.php:104
+msgid "Baidu Translate"
+msgstr ""
+
+#: src/Settings.php:105
+msgid "DeepSeek AI"
+msgstr ""
+
+#: src/Settings.php:110
+msgid "Separator"
+msgstr ""
+
+#: src/Settings.php:111
+msgid "Allowed characters: \"-\", \"_\", or \".\". Defaults to \"-\". Leave empty for no separator."
+msgstr ""
+
+#: src/Settings.php:118
+msgid "Max Slug Length"
+msgstr ""
+
+#: src/Settings.php:119
+msgid "Slugs longer than this limit will be truncated at the last separator when a separator is set. Leave empty for no limit."
+msgstr ""
+
+#: src/Settings.php:125
+msgid "Baidu Translate APP ID"
+msgstr ""
+
+#: src/Settings.php:126
+#: src/Settings.php:134
+msgid "Get your credentials from the Baidu Translate Open Platform:"
+msgstr ""
+
+#: src/Settings.php:133
+msgid "Baidu Translate Secret Key"
+msgstr ""
+
+#: src/Settings.php:141
+msgid "DeepSeek API Key"
+msgstr ""
+
+#: src/Settings.php:142
+msgid "Get your API key from the DeepSeek Open Platform:"
+msgstr ""
+
+#: src/Settings.php:149
+msgid "Disable Filename Conversion"
+msgstr ""
+
+#: src/Settings.php:150
+msgid "Do not automatically convert uploaded Chinese filenames"
+msgstr ""
+
+#. translators: 1: Required PHP version, 2: Current PHP version.
+#: wenprise-pinyin-slug.php:36
+#, php-format
+msgid "Wenprise Pinyin Slug requires PHP %1$s or higher. Your current PHP version is %2$s. Please upgrade PHP to %1$s or newer, otherwise the plugin will remain inactive."
+msgstr ""
+
+#: wenprise-pinyin-slug.php:70
+msgid "Settings"
+msgstr ""

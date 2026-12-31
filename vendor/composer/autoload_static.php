@@ -11,22 +11,22 @@ class ComposerStaticInitbb9a1ecb64d966cad190438ccc2035c8
     );
 
     public static $prefixLengthsPsr4 = array (
-        'W' => 
+        'W' =>
         array (
             'WenprisePinyinSlug\\' => 19,
         ),
-        'O' => 
+        'O' =>
         array (
             'Overtrue\\Pinyin\\' => 16,
         ),
     );
 
     public static $prefixDirsPsr4 = array (
-        'WenprisePinyinSlug\\' => 
+        'WenprisePinyinSlug\\' =>
         array (
             0 => __DIR__ . '/../..' . '/src',
         ),
-        'Overtrue\\Pinyin\\' => 
+        'Overtrue\\Pinyin\\' =>
         array (
             0 => __DIR__ . '/..' . '/overtrue/pinyin/src',
         ),
@@ -34,7 +34,15 @@ class ComposerStaticInitbb9a1ecb64d966cad190438ccc2035c8
 
     public static $classMap = array (
         'Composer\\InstalledVersions' => __DIR__ . '/..' . '/composer/InstalledVersions.php',
-        'WeDevs_Settings_API' => __DIR__ . '/..' . '/tareq1988/wordpress-settings-api-class/src/class.settings-api.php',
+        'Overtrue\\Pinyin\\DictLoaderInterface' => __DIR__ . '/..' . '/overtrue/pinyin/src/DictLoaderInterface.php',
+        'Overtrue\\Pinyin\\FileDictLoader' => __DIR__ . '/..' . '/overtrue/pinyin/src/FileDictLoader.php',
+        'Overtrue\\Pinyin\\GeneratorFileDictLoader' => __DIR__ . '/..' . '/overtrue/pinyin/src/GeneratorFileDictLoader.php',
+        'Overtrue\\Pinyin\\MemoryFileDictLoader' => __DIR__ . '/..' . '/overtrue/pinyin/src/MemoryFileDictLoader.php',
+        'Overtrue\\Pinyin\\Pinyin' => __DIR__ . '/..' . '/overtrue/pinyin/src/Pinyin.php',
+        'WenprisePinyinSlug\\BulkConvert' => __DIR__ . '/../..' . '/src/BulkConvert.php',
+        'WenprisePinyinSlug\\Helpers' => __DIR__ . '/../..' . '/src/Helpers.php',
+        'WenprisePinyinSlug\\Integrate' => __DIR__ . '/../..' . '/src/Integrate.php',
+        'WenprisePinyinSlug\\Settings' => __DIR__ . '/../..' . '/src/Settings.php',
     );
 
     public static function getInitializer(ClassLoader $loader)

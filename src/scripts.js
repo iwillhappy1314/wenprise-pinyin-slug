@@ -1,31 +1,24 @@
 jQuery(document).ready(function($) {
+    function wprsPinyinSlugToggleFields() {
+        var selectedType = parseInt($('select[name="wprs_pinyin_slug[type]"]').val(), 10);
+        var baiduRows = $('input[name="wprs_pinyin_slug[baidu_app_id]"], input[name="wprs_pinyin_slug[baidu_api_key]"]').closest('tr');
+        var deepseekRows = $('input[name="wprs_pinyin_slug[deepseek_api_key]"]').closest('tr');
 
-    function wprs_pinyin_slug_check_select() {
-        var selected_type = $('select[name="wprs_pinyin_slug[type]"]').val(),
-            baidu_translate_el = $('input[name="wprs_pinyin_slug[baidu_app_id]"], input[name="wprs_pinyin_slug[baidu_api_key]"]').parent().parent();
-        var deepseek_el = $('input[name="wprs_pinyin_slug[deepseek_api_key]"]').parent().parent();
-        var type = parseInt(selected_type);
-
-        if (type === 2) {
-            baidu_translate_el.show();
-            deepseek_el.hide();
-        } else if(type === 3) {
-            baidu_translate_el.hide();
-            deepseek_el.show();
+        if (selectedType === 2) {
+            baiduRows.show();
+            deepseekRows.hide();
+        } else if (selectedType === 3) {
+            baiduRows.hide();
+            deepseekRows.show();
         } else {
-            baidu_translate_el.hide();
-            deepseek_el.hide();
+            baiduRows.hide();
+            deepseekRows.hide();
         }
     }
 
-    wprs_pinyin_slug_check_select();
+    wprsPinyinSlugToggleFields();
 
-    $('select[name="wprs_pinyin_slug[translator_api]"]').change(function() {
-        wprs_pinyin_slug_check_select();
+    $('select[name="wprs_pinyin_slug[type]"]').on('change', function() {
+        wprsPinyinSlugToggleFields();
     });
-
-    $('select[name="wprs_pinyin_slug[type]"]').change(function() {
-        wprs_pinyin_slug_check_select();
-    });
-
 });

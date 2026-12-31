@@ -1,0 +1,164 @@
+# Copyright (C) 2026 WordPress 智库
+# This file is distributed under the GPLv2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Wenprise Pinyin Slug 3.2.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wenprise-pinyin-slug\n"
+"POT-Creation-Date: 2026-12-31T04:14:21+00:00\n"
+"PO-Revision-Date: 2026-12-31 12:15+0800\n"
+"Last-Translator: WordPress 智库 <iwillhappy1314@gmail.com>\n"
+"Language-Team: Chinese (Simplified) <zh_CN@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Domain: wenprise-pinyin-slug\n"
+
+#. Plugin Name of the plugin
+#: wenprise-pinyin-slug.php:3
+msgid "Wenprise Pinyin Slug"
+msgstr "Wenprise Pinyin Slug"
+
+#. Plugin URI of the plugin
+#: wenprise-pinyin-slug.php:4
+msgid "https://www.wpzhiku.com/wenprise-pinyin-slug/"
+msgstr "https://www.wpzhiku.com/wenprise-pinyin-slug/"
+
+#. Description of the plugin
+#: wenprise-pinyin-slug.php:5
+msgid "Automatically converts Chinese post slugs, taxonomy term slugs, and uploaded media filenames into Mandarin Pinyin or English translations."
+msgstr "自动转换 WordPress 中的中文文章别名、分类项目别名、图片文件名称为汉语拼音或英文翻译。"
+
+#. Author of the plugin
+#: wenprise-pinyin-slug.php:7
+msgid "WordPress 智库"
+msgstr "WordPress 智库"
+
+#. Author URI of the plugin
+#: wenprise-pinyin-slug.php:8
+msgid "https://www.wpzhiku.com/"
+msgstr "https://www.wpzhiku.com/"
+
+#: src/BulkConvert.php:41
+msgid "Convert slugs to English"
+msgstr "转换别名为英文"
+
+#: src/BulkConvert.php:42
+msgid "Convert slugs to Pinyin"
+msgstr "转换别名为拼音"
+
+#. translators: 1: Number of posts converted, 2: Number of posts remaining.
+#: src/BulkConvert.php:162
+#, php-format
+msgid "Converted slugs for %1$d posts. Stopped early to avoid a timeout with %2$d posts remaining; please run bulk conversion again."
+msgstr "已完成 %1$d 篇文章的别名转换，为避免请求超时仍有 %2$d 篇待处理，请再次执行批量转换。"
+
+#. translators: %d: Number of posts converted.
+#: src/BulkConvert.php:170
+#, php-format
+msgid "Converted slug for %d post. Thank you for using Wenprise Pinyin Slug!"
+msgid_plural "Converted slugs for %d posts. Thank you for using Wenprise Pinyin Slug!"
+msgstr[0] "已完成 %d 篇文章的别名转换，感谢使用 Wenprise Pinyin Slug！"
+
+#: src/Helpers.php:326
+msgid "Please configure your DeepSeek API key first."
+msgstr "请先设置 DeepSeek API 密钥。"
+
+#. translators: %d: HTTP status code.
+#: src/Helpers.php:376
+#, php-format
+msgid "DeepSeek API request failed with status code: %d"
+msgstr "DeepSeek API 请求失败，状态码：%d"
+
+#: src/Helpers.php:385
+msgid "DeepSeek API returned an invalid JSON response."
+msgstr "DeepSeek API 返回了无效的 JSON 响应。"
+
+#: src/Settings.php:56
+msgid "Pinyin Slug & Filename Conversion Settings"
+msgstr "文章分类别名/文件名转拼音设置"
+
+#: src/Settings.php:80
+#: src/Settings.php:81
+msgid "Pinyin Slug"
+msgstr "别名转拼音|英文"
+
+#: src/Settings.php:97
+msgid "Conversion Mode"
+msgstr "转换方式"
+
+#: src/Settings.php:98
+msgid "Choose full Pinyin, Pinyin initials, Baidu Translate, or DeepSeek AI. In initials mode, English words are also shortened to their first letter."
+msgstr "选择拼音全拼、拼音首字母、百度翻译或 DeepSeek AI 生成（首字母模式下，英文也会取第一个字母）。"
+
+#: src/Settings.php:102
+msgid "Full Pinyin"
+msgstr "拼音全拼"
+
+#: src/Settings.php:103
+msgid "Pinyin Initials"
+msgstr "拼音首字母"
+
+#: src/Settings.php:104
+msgid "Baidu Translate"
+msgstr "百度翻译"
+
+#: src/Settings.php:105
+msgid "DeepSeek AI"
+msgstr "DeepSeek AI 生成"
+
+#: src/Settings.php:110
+msgid "Separator"
+msgstr "拼音分隔符"
+
+#: src/Settings.php:111
+msgid "Allowed characters: \"-\", \"_\", or \".\". Defaults to \"-\". Leave empty for no separator."
+msgstr "允许的字符：“-”、“_”或“.”，默认为“-”；如果不需要分隔符，请留空。"
+
+#: src/Settings.php:118
+msgid "Max Slug Length"
+msgstr "别名长度限制"
+
+#: src/Settings.php:119
+msgid "Slugs longer than this limit will be truncated at the last separator when a separator is set. Leave empty for no limit."
+msgstr "超过设置的长度后，会按照指定的长度截断转换后的别名。如果设置了分隔符，会在最后一个分隔符处截断。留空则不限制长度。"
+
+#: src/Settings.php:125
+msgid "Baidu Translate APP ID"
+msgstr "百度翻译 APP ID"
+
+#: src/Settings.php:126
+#: src/Settings.php:134
+msgid "Get your credentials from the Baidu Translate Open Platform:"
+msgstr "请在百度翻译开放平台获取："
+
+#: src/Settings.php:133
+msgid "Baidu Translate Secret Key"
+msgstr "百度翻译密钥"
+
+#: src/Settings.php:141
+msgid "DeepSeek API Key"
+msgstr "DeepSeek API 密钥"
+
+#: src/Settings.php:142
+msgid "Get your API key from the DeepSeek Open Platform:"
+msgstr "请在 DeepSeek 开放平台获取："
+
+#: src/Settings.php:149
+msgid "Disable Filename Conversion"
+msgstr "禁用文件名转换"
+
+#: src/Settings.php:150
+msgid "Do not automatically convert uploaded Chinese filenames"
+msgstr "不要自动转换上传的中文文件名"
+
+#. translators: 1: Required PHP version, 2: Current PHP version.
+#: wenprise-pinyin-slug.php:36
+#, php-format
+msgid "Wenprise Pinyin Slug requires PHP %1$s or higher. Your current PHP version is %2$s. Please upgrade PHP to %1$s or newer, otherwise the plugin will remain inactive."
+msgstr "Wenprise Pinyin Slug 需要 PHP %1$s 以上版本才能运行，您当前的 PHP 版本为 %2$s，请升级 PHP 到 %1$s 或更新的版本，否则插件不会生效。"
+
+#: wenprise-pinyin-slug.php:70
+msgid "Settings"
+msgstr "设置"
